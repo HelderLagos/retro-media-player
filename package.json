@@ -1,0 +1,16 @@
+{
+  "name": "media-player-ytm",
+  "version": "0.1.0",
+  "description": "Player desktop com skins clássicas do Windows Media Player que controla o Spotify, o YouTube Music e outros apps pela central de mídia do Windows.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.1"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Media Player · Aurora</title>
+<link rel="stylesheet" href="skin.css">
+</head>
+<body class="no-track">
+
+  <!-- Gaveta: fica escondida atrás do corpo e desliza para a direita -->
+  <aside class="drawer shape">
+    <form data-search class="search">
+      <input type="text" placeholder="Buscar música…" spellcheck="false">
+    </form>
+    <div class="drawer-head">Tocando de <span class="hint">escolha o app</span></div>
+    <ul data-sources class="queue"><li class="empty">Dê play em alguma música no PC.</li></ul>
+  </aside>
+
+  <!-- Corpo orgânico da skin -->
+  <svg class="body-svg" viewBox="0 0 560 400" width="560" height="400" aria-hidden="true">
+    <defs>
+      <linearGradient id="shell" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#2a8fe0"/>
+        <stop offset="0.45" stop-color="#0f3f8f"/>
+        <stop offset="1" stop-color="#061a45"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f4f9ff"/>
+        <stop offset="0.3" stop-color="#8ea7c4"/>
+        <stop offset="0.55" stop-color="#e9f1fb"/>
+        <stop offset="1" stop-color="#4c6584"/>
+      </linearGradient>
+      <radialGradient id="gloss" cx="0.35" cy="0.12" r="0.7">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="drop" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#00122f" flood-opacity="0.55"/>
+      </filter>
+    </defs>
+    <path class="shape hull" filter="url(#drop)" fill="url(#shell)" stroke="url(#rim)" stroke-width="5"
+      d="M78 64 C130 26 300 36 432 44 C506 49 546 98 546 178 C546 262 508 310 430 330 C320 360 150 372 82 340 C20 312 10 254 14 192 C18 122 34 90 78 64 Z"/>
+    <path class="gloss-path" fill="url(#gloss)"
+      d="M88 74 C140 40 300 48 428 56 C480 60 512 84 524 124 C420 104 250 104 110 140 C70 150 40 160 30 168 C36 120 52 94 88 74 Z"/>
+    <!-- detalhes gravados -->
+    <path d="M214 330 C300 320 380 316 452 300" stroke="#6fd3ff" stroke-opacity=".25" stroke-width="2" fill="none"/>
+    <path d="M40 250 C60 300 110 330 170 338" stroke="#6fd3ff" stroke-opacity=".18" stroke-width="2" fill="none"/>
+  </svg>
+
+  <!-- Barra superior: biblioteca, fixar, minimizar, fechar -->
+  <button class="tab-library" data-action="library" title="Biblioteca (Ctrl+L)">Biblioteca</button>
+  <div class="pebbles">
+    <button class="pebble skins" data-action="skins" title="Trocar skin">✦</button>
+    <button class="pebble pin" data-action="pin" title="Sempre visível">◆</button>
+    <button class="pebble" data-action="minimize" title="Minimizar">–</button>
+    <button class="pebble close" data-action="close" title="Fechar">×</button>
+  </div>
+
+  <!-- Disco da capa: gira enquanto toca. Clique = tocar/pausar -->
+  <div class="disc" data-action="toggle" title="Tocar / pausar">
+    <div class="disc-ring"></div>
+    <div class="disc-art"><img data-bind="art" alt=""></div>
+    <div class="disc-hub"></div>
+  </div>
+
+  <!-- Tela de vidro -->
+  <div class="screen">
+    <div class="marquee"><span data-bind="title">Nada tocando</span></div>
+    <div class="artist" data-bind="artist">Dê play no Spotify ou no YouTube Music</div>
+    <canvas data-viz data-action="viz" title="Clique para trocar o visualizador"></canvas>
+    <div class="viz-label" data-bind="viz-mode"></div>
+    <div class="source-badge" data-bind="source"></div>
+  </div>
+
+  <!-- Tempo -->
+  <div class="seek" data-slider="seek"><div class="fill"></div><div class="thumb"></div></div>
+  <div class="time"><span data-bind="time">0:00</span><span data-bind="remaining">-0:00</span></div>
+
+  <!-- Transporte -->
+  <div class="transport">
+    <button class="btn small shuffle" data-action="shuffle" title="Aleatório">⤮</button>
+    <button class="btn prev" data-action="prev" title="Anterior (Ctrl+←)"><i class="ico-prev"></i></button>
+    <button class="btn play" data-action="toggle" title="Tocar / pausar (Espaço)"><i class="ico-play"></i><i class="ico-pause"></i></button>
+    <button class="btn next" data-action="next" title="Próxima (Ctrl+→)"><i class="ico-next"></i></button>
+    <button class="btn small repeat" data-action="repeat" title="Repetir">↻<b>1</b></button>
+  </div>
+
+  <!-- Volume giratório -->
+  <div class="knob" data-knob="volume" title="Volume: arraste, use a rodinha, clique duplo para mudo">
+    <div class="knob-arc"></div>
+    <div class="knob-cap"><span class="knob-dot"></span></div>
+  </div>
+  <div class="knob-label"><span data-bind="volume">100</span></div>
+
+  <!-- Alça da gaveta -->
+  <button class="drawer-handle" data-action="drawer" title="Fila e busca"><span></span><span></span><span></span></button>
+
+  <script src="../../renderer/dev-stub.js"></script>
+  <script src="../../renderer/engine.js"></script>
+</body>
+</html>

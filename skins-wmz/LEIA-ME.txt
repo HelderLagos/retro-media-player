@@ -1,0 +1,3 @@
+Pasta opcional para skins .wmz que vêm junto com o app.
+As skins não estão no repositório porque têm direitos dos autores.
+Instale pelo próprio player: clique direito > Trocar skin > Instalar e usar.

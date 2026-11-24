@@ -1,0 +1,48 @@
+# Media Player
+
+Player desktop com skins interativas no espírito dos anos 2000. Ele controla o que estiver tocando no PC
+(Spotify, YouTube Music no seu navegador, Edge, etc.) pela central de mídia do Windows. Não precisa de login no player.
+
+## Instalar
+Precisa de Windows 10/11 e Node.js. Na pasta do projeto:
+
+```
+npm install
+```
+
+## Abrir
+Clique duas vezes em `Abrir Media Player.cmd` (ou `npm start`). Depois dê play no Spotify ou no YouTube Music.
+
+## Como usar
+- **Disco da capa** ou **botão redondo**: tocar/pausar (Espaço também). A capa gira enquanto toca.
+- **Anterior / próxima**, **aleatório** e **repetir** controlam o app que está tocando.
+- **Barra de tempo**: clique ou arraste para avançar na música.
+- **Botão giratório**: volume do PC (arraste para cima/baixo ou use a rodinha; clique duplo = mudo).
+- **Tela**: clique para trocar o visualizador (barras, onda, aurora). Ele reage ao som real do PC.
+- **Alça cromada à direita**: abre a gaveta com a busca e a escolha do app (Automático, Spotify, Chrome...).
+- **Biblioteca**: abre o Spotify ou o YouTube Music no navegador, conforme o que está tocando.
+- **◆**: deixa o player sempre visível por cima das outras janelas.
+- Arraste o player pelo corpo azul.
+
+## Como funciona
+- `src/media-bridge.ps1`: lê e controla a central de mídia do Windows e o volume do PC.
+- `src/main.js`: janela da skin e ligação com a ponte.
+- `src/renderer/engine.js`: motor de skins (botões e telas por data-atributos; veja o topo do arquivo).
+
+## Trocar de skin
+- **Clique direito** em qualquer skin → *Trocar skin…* ou *Skins instaladas*. Na Aurora também tem o botão **✦** no topo.
+- A janela **Trocar skin** mostra as instaladas e o acervo de skins clássicas do Windows Media Player
+  (Internet Archive, via wmpskinsarchive.neocities.org). **Instalar e usar** baixa e aplica na hora.
+- Skins `.wmz` baixadas de outros sites (WMP Goodies, Trash World News…) também funcionam:
+  coloque o arquivo na pasta que abre em **Abrir pasta**.
+
+## Skins clássicas (.wmz)
+`src/wmz/wmz-engine.js` interpreta o formato original (`.wms` + imagens + JScript): subviews com recorte por cor,
+botões e grupos de botões por mapa de cores, sliders, customSlider, textos com letreiro, visualizador, gavetas animadas
+(`moveTo`), alinhamento quando a janela muda de tamanho e barra de título clássica. Vídeo, equalizador de verdade e a fila
+não existem aqui (a música vem da central de mídia do Windows), então essas áreas aparecem só como decoração.
+Testadas: Headspace, Goo, Roundlet, Gold, Classic, Toothy, Circle, Miniplayer.
+
+## Skins próprias
+Cada skin própria é uma pasta em `src/skins/<nome>` com `index.html` + `skin.css` (veja a Aurora).
+Para desenhar no navegador, abra o `index.html` direto: o `dev-stub.js` simula uma música tocando.

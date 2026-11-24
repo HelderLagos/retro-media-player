@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'">
+<title>Media Player · Skin clássica</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; width: 100%; height: 100%; }
+  body { font-family: Tahoma, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .w { position: absolute; box-sizing: border-box; pointer-events: none; isolation: isolate; }
+  .w-root { left: 0 !important; top: 0 !important; }
+  .w-subview.sized { overflow: hidden; } /* subview com tamanho definido corta o que passa da borda, como no WMP */
+  .w canvas { position: absolute; left: 0; top: 0; display: block; }
+  .w-part { position: absolute; pointer-events: none; }
+  .w-text span { display: inline-block; }
+  .w-text span.marquee { padding-left: 100%; animation: wmz-marquee 10s linear infinite; }
+  @keyframes wmz-marquee { to { transform: translateX(-100%); } }
+  .pl-row { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; white-space: nowrap; overflow: hidden; }
+  .pl-hint { padding: 4px; opacity: .6; font-size: 10px; }
+  #titlebar {
+    position: absolute; left: 0; top: 0; height: 22px; display: flex; align-items: center; gap: 4px; padding: 0 3px 0 4px; box-sizing: border-box;
+    background: linear-gradient(90deg, #0a246a, #a6caf0); color: #fff; font: bold 11px Tahoma, sans-serif; z-index: 5;
+  }
+  #titlebar[hidden] { display: none; }
+  .tb-icon { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #2b7bd9 60%, #0a246a); flex: none; }
+  .tb-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #titlebar button {
+    width: 16px; height: 14px; padding: 0; font: bold 10px/12px Tahoma, sans-serif; color: #000; background: #d4d0c8; cursor: default;
+    border: 1px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px #808080; pointer-events: auto;
+  }
+  #titlebar button:active { border-color: #404040 #fff #fff #404040; box-shadow: inset 1px 1px #808080; }
+  .tb-close { margin-left: 2px; }
+  #tip {
+    position: fixed; z-index: 99999; pointer-events: none; display: none;
+    background: #ffffe1; color: #000; border: 1px solid #767676; font: 11px Tahoma, sans-serif; padding: 2px 5px;
+    box-shadow: 1px 1px 2px rgba(0,0,0,.3); white-space: nowrap;
+  }
+  #tip.show { display: block; }
+</style>
+</head>
+<body>
+  <div id="titlebar" hidden>
+    <span class="tb-icon"></span><span class="tb-title"></span>
+    <button class="tb-min" title="Minimizar">_</button><button class="tb-close" title="Fechar">×</button>
+  </div>
+  <div id="stage"></div>
+  <div id="tip"></div>
+  <script src="wmz-engine.js"></script>
+</body>
+</html>

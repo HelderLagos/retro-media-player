@@ -1,0 +1,5 @@
+node_modules/
+# Skins .wmz são obras com direitos dos autores (Microsoft, Skins Factory...):
+# não vão para o repositório. O app baixa do acervo do Internet Archive.
+skins-wmz/*.wmz
+*.log
