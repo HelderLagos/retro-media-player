@@ -4,6 +4,7 @@
   "description": "Player desktop com skins clássicas do Windows Media Player que controla o Spotify, o YouTube Music e outros apps pela central de mídia do Windows.",
   "main": "src/main.js",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "start": "electron ."
   },

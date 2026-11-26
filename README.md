@@ -46,3 +46,13 @@ Testadas: Headspace, Goo, Roundlet, Gold, Classic, Toothy, Circle, Miniplayer.
 ## Skins próprias
 Cada skin própria é uma pasta em `src/skins/<nome>` com `index.html` + `skin.css` (veja a Aurora).
 Para desenhar no navegador, abra o `index.html` direto: o `dev-stub.js` simula uma música tocando.
+
+## Créditos
+- As skins clássicas `.wmz` são obras dos autores originais (Microsoft, The Skins Factory e criadores independentes).
+  Elas não vêm neste repositório: o app baixa do acervo preservado pelo
+  [Internet Archive](https://archive.org/details/windowsmediaplayerskinscollection),
+  catalogado em [wmpskinsarchive.neocities.org](https://wmpskinsarchive.neocities.org/).
+- Projeto independente de fã, sem ligação com a Microsoft. "Windows Media Player" é marca da Microsoft.
+
+## Licença
+O código deste repositório é MIT (veja `LICENSE`). A licença não cobre as skins `.wmz` de terceiros.
