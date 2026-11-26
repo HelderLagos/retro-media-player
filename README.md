@@ -4,9 +4,11 @@ Player desktop com skins interativas no espírito dos anos 2000. Ele controla o 
 (Spotify, YouTube Music no seu navegador, Edge, etc.) pela central de mídia do Windows. Não precisa de login no player.
 
 ## Instalar
-Precisa de Windows 10/11 e Node.js. Na pasta do projeto:
+Precisa de Windows 10/11 e [Node.js](https://nodejs.org). Baixe o projeto (botão verde **Code → Download ZIP**, ou pelo git) e instale:
 
 ```
+git clone https://github.com/HelderLagos/retro-media-player.git
+cd retro-media-player
 npm install
 ```
 
