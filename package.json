@@ -1,17 +1,49 @@
 {
   "name": "media-player-ytm",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Player desktop com skins clássicas do Windows Media Player que controla o Spotify, o YouTube Music e outros apps pela central de mídia do Windows.",
   "main": "src/main.js",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
   },
   "devDependencies": {
-    "electron": "^33.2.1"
+    "electron": "^33.2.1",
+    "electron-builder": "^24.13.3"
   },
   "allowScripts": {
     "electron@33.4.11": true
+  },
+  "author": "Helder Lagos",
+  "build": {
+    "appId": "com.helderlagos.retromediaplayer",
+    "productName": "Retro Media Player",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "skins-wmz/LEIA-ME.txt"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Retro Media Player",
+      "artifactName": "Retro-Media-Player-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Retro-Media-Player-Portatil-${version}.exe"
+    }
   }
 }

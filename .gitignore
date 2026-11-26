@@ -3,3 +3,4 @@ node_modules/
 # não vão para o repositório. O app baixa do acervo do Internet Archive.
 skins-wmz/*.wmz
 *.log
+dist/

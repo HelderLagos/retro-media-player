@@ -1,9 +1,17 @@
-# Media Player
+# Retro Media Player
 
 Player desktop com skins interativas no espírito dos anos 2000. Ele controla o que estiver tocando no PC
 (Spotify, YouTube Music no seu navegador, Edge, etc.) pela central de mídia do Windows. Não precisa de login no player.
 
-## Instalar
+## Baixar (jeito fácil)
+Vá em **[Releases](https://github.com/HelderLagos/retro-media-player/releases/latest)** e baixe um dos dois:
+- `Retro-Media-Player-Setup-1.0.0.exe`: instala e cria atalho na área de trabalho.
+- `Retro-Media-Player-Portatil-1.0.0.exe`: abre direto, sem instalar.
+
+Precisa de Windows 10/11. O app ainda não tem assinatura digital, então o Windows pode mostrar
+"O Windows protegeu o computador". Clique em **Mais informações → Executar assim mesmo**.
+
+## Instalar pelo código
 Precisa de Windows 10/11 e [Node.js](https://nodejs.org). Baixe o projeto (botão verde **Code → Download ZIP**, ou pelo git) e instale:
 
 ```
@@ -13,7 +21,7 @@ npm install
 ```
 
 ## Abrir
-Clique duas vezes em `Abrir Media Player.cmd` (ou `npm start`). Depois dê play no Spotify ou no YouTube Music.
+Clique duas vezes em `Abrir Media Player.cmd` (ou `npm start`). Para gerar o `.exe`: `npm run dist`. Depois dê play no Spotify ou no YouTube Music.
 
 ## Como usar
 - **Disco da capa** ou **botão redondo**: tocar/pausar (Espaço também). A capa gira enquanto toca.
